@@ -1,0 +1,45 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon {
+  font-size: 12px;
+  width: 14px;
+  text-align: center;
+}
+
+.label {
+  font-size: 11px;
+  color: #aaa;
+  width: 28px;
+  text-align: right;
+}
+
+.barContainer {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+}
+
+.block {
+  width: 100%;
+  height: 12px;
+  border: 1px solid;
+  transition: background 0.3s steps(1);
+}
+
+.value {
+  font-size: 11px;
+  color: #888;
+  width: 32px;
+  text-align: right;
+}

@@ -1,0 +1,331 @@
+/* ── 계란형 다마고치 기기 케이스 ── */
+.device {
+  width: 300px;
+  background: linear-gradient(160deg, #f0e8d8 0%, #d4c9b8 60%, #c4b9a8 100%);
+  border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+  border: 3px solid #b0a090;
+  box-shadow:
+    5px 5px 0 #907868,
+    -2px -2px 0 #f8f0e4,
+    inset 0 3px 6px rgba(255,255,255,0.45),
+    inset 0 -2px 4px rgba(0,0,0,0.08);
+  padding: 28px 22px 36px;
+  position: fixed;
+  z-index: 9999;
+  user-select: none;
+  cursor: grab;
+}
+
+.device.dragging {
+  cursor: grabbing;
+}
+
+/* ── 브랜드 영역 (케이스 상단) ── */
+.deviceTop {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.brandName {
+  font-family: 'DungGeunMo', monospace;
+  font-size: 11px;
+  color: #8a7868;
+  letter-spacing: 2px;
+}
+
+.minimizeBtn {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e8e0d0, #c0b8a8);
+  border: 2px solid #a09080;
+  box-shadow: 1px 1px 0 #807060;
+  color: #6a5a4a;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.minimizeBtn:hover {
+  background: radial-gradient(circle at 35% 35%, #d0c8b8, #b0a898);
+}
+
+.minimizeBtn:active {
+  box-shadow: none;
+  transform: translateY(1px);
+}
+
+/* ── LCD 화면 영역 ── */
+.screen {
+  background: #1a1a2e;
+  border: 4px solid #8a7e6e;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.6);
+  min-height: 280px;
+}
+
+/* 배경 이미지 오버레이 */
+.screenBg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 서브화면 overlay는 .screen 기준으로 absolute됨 */
+.screenInner {
+  position: static;
+  z-index: 1;
+}
+
+/* ── 이름 바 (화면 상단) ── */
+.nameBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: rgba(0,0,0,0.4);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.duckNameDisplay {
+  font-size: 12px;
+  color: #fbbf24;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.duckNameDisplay:hover {
+  color: #fcd34d;
+}
+
+.editIcon {
+  font-size: 9px;
+  opacity: 0.7;
+}
+
+.duckNameInput {
+  font-family: 'DungGeunMo', monospace;
+  font-size: 12px;
+  background: #2a2a3e;
+  border: 1px solid #fbbf24;
+  color: #fbbf24;
+  padding: 1px 4px;
+  width: 80px;
+  outline: none;
+}
+
+.bgBtn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+  opacity: 0.8;
+  line-height: 1;
+}
+
+.bgBtn:hover {
+  opacity: 1;
+}
+
+/* ── 레벨 SVG 영역 ── */
+.levelArea {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 2px;
+}
+
+.levelSvg {
+  height: 28px;
+  width: auto;
+}
+
+.levelLabel {
+  font-size: 10px;
+  color: #c084fc;
+}
+
+/* ── EXP 바 ── */
+.expBarContainer {
+  width: 100%;
+  height: 5px;
+  background: #2a2a3e;
+  border-top: 1px solid #3a3a4e;
+}
+
+.expBar {
+  height: 100%;
+  background: #c084fc;
+  transition: width 0.3s steps(5);
+}
+
+/* ── 친밀도 ── */
+.intimacyRow {
+  display: flex;
+  justify-content: flex-end;
+  padding: 2px 10px 4px;
+}
+
+.intimacyText {
+  font-size: 9px;
+  color: #ff6b8a;
+}
+
+/* ── 구분선 ── */
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 0;
+}
+
+/* ── 물리 버튼 영역 (케이스 하단) ── */
+.deviceBottom {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.mainBtns {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.physicalBtn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e0d8c8, #b8b0a0);
+  border: 3px solid #908880;
+  box-shadow: 3px 3px 0 #706860, -1px -1px 0 #f0e8d8;
+  font-family: 'DungGeunMo', monospace;
+  font-size: 9px;
+  color: #2a1a0a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.physicalBtn:hover {
+  background: radial-gradient(circle at 35% 35%, #ece4d4, #ccc4b4);
+}
+
+.physicalBtn:active {
+  box-shadow: 1px 1px 0 #706860;
+  transform: translateY(2px);
+}
+
+.physicalBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.physicalBtn:disabled:active {
+  box-shadow: 3px 3px 0 #706860;
+  transform: none;
+}
+
+.btnIcon {
+  font-size: 16px;
+}
+
+.btnLabel {
+  font-size: 8px;
+  color: #4a3a2a;
+}
+
+/* ── 서브 액션 버튼들 (소형) ── */
+.subBtns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.subBtn {
+  padding: 4px 8px;
+  background: #d8d0c0;
+  border: 2px solid #a09080;
+  box-shadow: 2px 2px 0 #807060;
+  font-family: 'DungGeunMo', monospace;
+  font-size: 9px;
+  color: #3a2a1a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.subBtn:hover {
+  background: #e8e0d0;
+}
+
+.subBtn:active {
+  box-shadow: 1px 1px 0 #807060;
+  transform: translateY(1px);
+}
+
+.subBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.subBtn:disabled:active {
+  box-shadow: 2px 2px 0 #807060;
+  transform: none;
+}
+
+/* ── 최소화 버튼 ── */
+.minimizedBtn {
+  position: fixed;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: linear-gradient(160deg, #f0e8d8, #d4c9b8);
+  border: 3px solid #b0a090;
+  color: #6a5a4a;
+  font-family: 'DungGeunMo', monospace;
+  font-size: 12px;
+  box-shadow: 3px 3px 0 #907868;
+  cursor: pointer;
+  border-radius: 24px;
+}
+
+.minimizedBtn:hover {
+  background: linear-gradient(160deg, #ece4d4, #c8bdac);
+}
+
+.miniIcon {
+  font-size: 18px;
+}
+
+.miniLabel {
+  letter-spacing: 1px;
+}

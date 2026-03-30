@@ -1,0 +1,115 @@
+.container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 160px;
+  width: 100%;
+}
+
+.duckImg {
+  object-fit: contain;
+  image-rendering: auto;
+  position: relative;
+  z-index: 2;
+  animation: duckBounce 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.fallbackEmoji {
+  position: relative;
+  z-index: 2;
+  line-height: 1;
+  animation: duckBounce 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.sleeping {
+  animation: none;
+}
+
+@keyframes duckBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.shadow {
+  position: absolute;
+  bottom: 10px;
+  width: 60px;
+  height: 8px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.sleepBubble {
+  position: absolute;
+  top: 10px;
+  right: 30px;
+  z-index: 3;
+}
+
+.zzz, .zzz2, .zzz3 {
+  position: absolute;
+  color: #aaa;
+  font-size: 16px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.zzz {
+  font-size: 20px;
+  right: 0;
+  top: 0;
+  animation-delay: 0s;
+}
+
+.zzz2 {
+  font-size: 16px;
+  right: -10px;
+  top: -15px;
+  animation-delay: 0.5s;
+}
+
+.zzz3 {
+  font-size: 12px;
+  right: -15px;
+  top: -25px;
+  animation-delay: 1s;
+}
+
+@keyframes float {
+  0%, 100% { opacity: 0; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-10px); }
+}
+
+.sparkles {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+  z-index: 3;
+}
+
+.sparkle, .sparkle2 {
+  position: absolute;
+  color: #FFD700;
+  font-size: 14px;
+  animation: twinkle 1s ease-in-out infinite;
+}
+
+.sparkle {
+  top: 0;
+  right: 0;
+}
+
+.sparkle2 {
+  top: -12px;
+  right: 12px;
+  animation-delay: 0.5s;
+  font-size: 10px;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}

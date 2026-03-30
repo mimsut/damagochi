@@ -1,0 +1,59 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+.button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  background: #2a2a3e;
+  border: 2px solid #4a4a5e;
+  color: #e0e0e0;
+  font-size: 11px;
+  position: relative;
+  top: 0;
+  transition: none;
+}
+
+.button:hover {
+  background: #3a3a4e;
+  border-color: #6a6a7e;
+}
+
+.button:active,
+.pressed {
+  top: 2px;
+  background: #1a1a2e;
+  border-color: #3a3a4e;
+}
+
+.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.disabled:hover {
+  background: #2a2a3e;
+  border-color: #4a4a5e;
+}
+
+.icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
