@@ -104,6 +104,12 @@
   font-size: 32px;
 }
 
+.duckImg {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
 .info {
   text-align: center;
   display: flex;

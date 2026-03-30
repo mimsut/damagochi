@@ -1,0 +1,148 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.92);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background: rgba(0,0,0,0.5);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-family: 'DungGeunMo', monospace;
+  font-size: 11px;
+  color: #f9a8d4;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  gap: 8px;
+}
+
+.question {
+  font-family: 'DungGeunMo', monospace;
+  font-size: 12px;
+  color: #fbbf24;
+  margin-bottom: 2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+}
+
+.moodBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+
+.moodBtn:hover {
+  background: rgba(255,255,255,0.14);
+}
+
+.moodEmoji {
+  font-size: 22px;
+}
+
+.moodLabel {
+  font-family: 'DungGeunMo', monospace;
+  font-size: 9px;
+  color: #e2e8f0;
+}
+
+/* response */
+.response {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.duckWrap {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.duckImg {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  animation: pop 0.3s ease-out;
+}
+
+.duckFallback {
+  font-size: 48px;
+  animation: pop 0.3s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.responseMsg {
+  font-family: 'DungGeunMo', monospace;
+  font-size: 10px;
+  color: #e2e8f0;
+  text-align: center;
+  line-height: 1.7;
+  padding: 0 4px;
+}
+
+.retryBtn {
+  padding: 5px 12px;
+  background: #7c3aed;
+  border: none;
+  font-family: 'DungGeunMo', monospace;
+  font-size: 9px;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 #4c1d95;
+}
+
+.retryBtn:active {
+  box-shadow: 1px 1px 0 #4c1d95;
+  transform: translateY(1px);
+}

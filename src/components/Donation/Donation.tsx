@@ -31,7 +31,7 @@ export default function Donation({ onClose }: DonationProps) {
           <div className={styles.content}>
             {duckImgFailed
               ? <div style={{ fontSize: 40 }}>🐤</div>
-              : <img src="/ducks/duck_hearts.png" className={styles.duckImg} alt="오꿈이" onError={() => setDuckImgFailed(true)} />
+              : <img src={encodeURI('/ducks/사랑해.png')} className={styles.duckImg} alt="오꿈이" onError={() => setDuckImgFailed(true)} />
             }
             <div className={styles.desc}>오꿈이를 응원해주세요 꽥꽥!</div>
             <div className={styles.subdesc}>카메라로 QR을 스캔하면 토스 앱이 열려요</div>

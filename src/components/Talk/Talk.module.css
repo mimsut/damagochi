@@ -1,0 +1,150 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.92);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background: rgba(0,0,0,0.5);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-family: 'DungGeunMo', monospace;
+  font-size: 11px;
+  color: #60a5fa;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+}
+
+.duckWrap {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.duckImg {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  animation: tilt 2s ease-in-out infinite;
+}
+
+.duckFallback {
+  font-size: 42px;
+  animation: tilt 2s ease-in-out infinite;
+}
+
+@keyframes tilt {
+  0%, 100% { transform: rotate(-5deg); }
+  50%       { transform: rotate(5deg); }
+}
+
+.bubble {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 10px 12px;
+  position: relative;
+  width: 100%;
+}
+
+.bubbleTail {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 7px solid rgba(255,255,255,0.08);
+}
+
+.question {
+  font-family: 'DungGeunMo', monospace;
+  font-size: 11px;
+  color: #e2e8f0;
+  text-align: center;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.answerBtn {
+  padding: 6px 14px;
+  background: #2563eb;
+  border: none;
+  font-family: 'DungGeunMo', monospace;
+  font-size: 9px;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 #1e3a8a;
+}
+
+.answerBtn:active {
+  box-shadow: 1px 1px 0 #1e3a8a;
+  transform: translateY(1px);
+}
+
+.answered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.thanks {
+  font-family: 'DungGeunMo', monospace;
+  font-size: 10px;
+  color: #fbbf24;
+  text-align: center;
+}
+
+.nextBtn {
+  padding: 5px 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  font-family: 'DungGeunMo', monospace;
+  font-size: 9px;
+  color: #94a3b8;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.nextBtn:hover {
+  background: rgba(255,255,255,0.14);
+  color: #e2e8f0;
+}

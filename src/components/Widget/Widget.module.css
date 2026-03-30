@@ -260,25 +260,27 @@
   color: #4a3a2a;
 }
 
-/* ── 서브 액션 버튼들 (소형) ── */
-.subBtns {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
+/* ── 서브 액션 버튼 3×3 그리드 ── */
+.subGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  width: 100%;
 }
 
 .subBtn {
-  padding: 4px 8px;
+  padding: 5px 2px;
   background: #d8d0c0;
   border: 2px solid #a09080;
   box-shadow: 2px 2px 0 #807060;
   font-family: 'DungGeunMo', monospace;
-  font-size: 9px;
   color: #3a2a1a;
   cursor: pointer;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 1px;
+  border-radius: 2px;
 }
 
 .subBtn:hover {
@@ -288,6 +290,20 @@
 .subBtn:active {
   box-shadow: 1px 1px 0 #807060;
   transform: translateY(1px);
+}
+
+.subBtnActive {
+  background: #b8a890;
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.subIcon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.subLabel {
+  font-size: 8px;
 }
 
 .subBtn:disabled {

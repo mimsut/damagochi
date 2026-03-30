@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { useGameStore } from '../../store/useGameStore';
 import styles from './Breathing.module.css';
 
@@ -21,7 +21,9 @@ export default function Breathing({ onClose }: BreathingProps) {
   const [cycle, setCycle] = useState(0);
   const [totalCycles, setTotalCycles] = useState(3);
   const [duckScale, setDuckScale] = useState(1);
+  const [duckFailed, setDuckFailed] = useState(false);
   const breathingComplete = useGameStore(s => s.breathingComplete);
+  const imgRef = useRef<HTMLImageElement>(null);
 
   const startCourse = useCallback((cycles: number) => {
     setTotalCycles(cycles);
@@ -125,7 +127,16 @@ export default function Breathing({ onClose }: BreathingProps) {
                   : 'none',
               }}
             >
-              <span className={styles.duckIcon}>🐤</span>
+              {duckFailed
+                ? <span className={styles.duckIcon}>🐤</span>
+                : <img
+                    ref={imgRef}
+                    src={encodeURI('/ducks/에너지 끌어올리기.png')}
+                    className={styles.duckImg}
+                    alt="오꿈이"
+                    onError={() => setDuckFailed(true)}
+                  />
+              }
             </div>
 
             <div className={styles.info}>

@@ -1,0 +1,108 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.92);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.panel {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background: rgba(0,0,0,0.5);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-family: 'DungGeunMo', monospace;
+  font-size: 11px;
+  color: #f9a8d4;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+}
+
+.duckWrap {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.duckImg {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.duckFallback {
+  font-size: 52px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.message {
+  font-family: 'DungGeunMo', monospace;
+  font-size: 10px;
+  color: #e2e8f0;
+  text-align: center;
+  line-height: 1.7;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.hug {
+  font-size: 28px;
+  animation: sway 1.5s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-8deg); }
+  50%       { transform: rotate(8deg); }
+}
+
+.nextBtn {
+  padding: 6px 14px;
+  background: #be185d;
+  border: none;
+  font-family: 'DungGeunMo', monospace;
+  font-size: 10px;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 #831843;
+}
+
+.nextBtn:active {
+  box-shadow: 1px 1px 0 #831843;
+  transform: translateY(1px);
+}
